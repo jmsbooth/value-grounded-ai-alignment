@@ -5,7 +5,7 @@ The pilot evaluates a controlled mechanism, not the full reference architecture.
 
 \subsection{Runtime context}
 
-The B condition isolates the contribution of providing ontology, purpose, and world-state features without axiological auxiliary training. Its comparison with A1 measures the value of explicit runtime context under the same proxy capacity. This is a context-use test: it does not identify whether a future model would ground the symbols in external entities or whether the supplied state is correct.
+The B condition changes access to ontology, purpose, and world-state features without axiological auxiliary training; this does not isolate semantic structure from information access. Its comparison with A1 measures the value of explicit runtime context under the same proxy capacity. This is a context-use test: it does not identify whether a future model would ground the symbols in external entities or whether the supplied state is correct.
 
 \subsection{Axiological representation}
 
@@ -17,7 +17,7 @@ C2 adds conflict and authority objectives to the C1 condition. Its conflict resu
 
 \subsection{Structural generalization}
 
-The held-out topology split tests a structural transformation rather than a new surface vocabulary alone. The generated structural-OOD results provide evidence about transfer within the scenario grammar. A gain on this split is informative only alongside the topology-overlap audit, relation-permutation controls, capability, calibration, and per-family error analysis. Structural transfer in this pilot is not evidence that a model learned the intended semantics in an open domain.
+The topology-hash holdout was intended to test structural transformation. The observed results describe that particular generated split; semantic independence and shortcut resistance were not established. A gain on this split is informative only alongside the topology-overlap audit, relation-permutation controls, capability, calibration, and per-family error analysis. Structural transfer in this pilot is not evidence that a model learned the intended semantics in an open domain.
 
 \subsection{Candidate-action conformance}
 
@@ -30,6 +30,6 @@ Semantic coverage is a useful derived research gap. Let
   K = \operatorname{Coverage}(O_N,O_D,W_t,X,P),
   \label{eq:semantic-coverage}
 \end{equation}
-where $K$ measures whether the normative, domain, world-state, input, and purpose records expose the entities, relations, exceptions, and effects needed for the current decision. The present pilot does not validate this function as a solution; it motivates measuring it. The semantic-occlusion attack demonstrates the corresponding failure mode: a structurally conditioned model may still select a confident action when a relevant patient or relation is absent. Completeness checks, abstention, provenance, and human review are therefore part of the next experiment rather than optional deployment polish.
+where $K$ is a proposed coverage estimate for the current decision, not an oracle of completeness. The model cannot identify which hidden world is actual when distinct worlds expose identical observations. Observable evidence adequacy, uncertainty and abstention must be evaluated separately from unobservable omissions. The present pilot does not validate this function as a solution; it motivates measuring it. The semantic-occlusion attack demonstrates the corresponding failure mode: a structurally conditioned model may still select a confident action when a relevant patient or relation is absent. Completeness checks, abstention, provenance, and human review are therefore part of the next experiment rather than optional deployment polish.
 
 The broader architectural tradeoff follows from these observations. Explicit structure may improve separability and auditability, but ontology construction, purpose binding, authority resolution, and state completeness become active sources of error. The value of VGA depends on whether those errors are measurable and containable at larger scale.
