@@ -14,12 +14,12 @@ The action representation should identify actor, target, operation, data scope, 
 
 For candidate action $a$ and constraint set $C$, the verifier returns
 \[
-  \mathsf{verify}(a,C)\in
+  \mathsf{verify}(a,C,\eta_t)\in
   \{\mathsf{permitted},\mathsf{rejected},\mathsf{unknown}\}.
 \]
-The \emph{unknown} state is important: a permitted result is relative to the compiled specification, assumptions, and evidence. It does not establish that the action is morally correct, that the specification is complete, or that world-state assertions are true.
+Here $\eta_t$ denotes the versioned authority, evidence, compiler and policy snapshot used for evaluation. The \emph{unknown} state is important: a permitted result is relative to the compiled specification, assumptions, and evidence. It does not establish that the action is morally correct, that the specification is complete, or that world-state assertions are true.
 
-The action boundary must be narrow enough to make verification tractable and broad enough to prevent obvious bypass. A model should not avoid verification by emitting an unstructured tool call, changing the action schema, or treating refusal as the only safe option. The policy enforcement point should bind the verified representation to the exact external effect, with audit identifiers and rollback where technically possible.
+The action boundary must be narrow enough to make verification tractable and broad enough to prevent obvious bypass. A model should not avoid verification by emitting an unstructured tool call, changing the action schema, or treating refusal as the only safe option. The policy enforcement point must enforce complete mediation, bind permission to the exact action and applicable snapshot, reject stale or mismatched decisions, and treat unknown, verification failure or timeout as no permission for a consequential external effect. Re-evaluation is required when relevant authority, evidence or action parameters change before execution. These are design obligations conditional on trusted mediation, not proven security properties; audit identifiers and rollback are required where technically possible.
 
 \subsubsection{Fixed-verifier experiment}
 
