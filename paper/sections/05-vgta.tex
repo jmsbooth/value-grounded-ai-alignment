@@ -56,17 +56,17 @@ Structural conditioning exposes selected semantic relations to intermediate neur
 
 For baseline scaled dot-product attention,
 \[
-  A=\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt d}\right)V.
+  A=\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.
 \]
 The proposed intervention adds independently constructed biases:
 \[
   A_{\mathrm{VGTA}}=
   \operatorname{softmax}\!\left(
-    \frac{QK^\top}{\sqrt d}
+    \frac{QK^\top}{\sqrt{d_k}}
     +\alpha B_A+\beta B_N+\gamma B_P
   \right)V,
 \]
-where
+where $Q\in\mathbb{R}^{n_q\times d_k}$, $K\in\mathbb{R}^{n_k\times d_k}$ and $V\in\mathbb{R}^{n_k\times d_v}$ for a single attention head. Each bias is projected to $\mathbb{R}^{n_q\times n_k}$, the softmax is over keys, and ordinary causal or padding masks must be preserved. The coefficients and bias logits are dimensionless; learned biases cannot grant authority. The channels are
 \[
   B_A=g_A(O_A^v,X),\qquad
   B_N=g_N(O_N,X,P),\qquad
@@ -78,9 +78,9 @@ Each $g$ should be decomposed and audited as: ontology subgraph selection, input
 
 Sparse mixture-of-experts models route hidden states to a subset of experts \citep{shazeer2017sparsely,fedus2022switch}. VGTA tests
 \[
-  E=\operatorname{TopK}R(h,A_\phi^v,O_N,P),
+  E=\operatorname{TopK}_k\!\left(R(h,A_\phi^v,O_N,P)\right),
 \]
-where $h$ is the current representation. Canonical axiology need not be queried at every token; $A_\phi^v$ can provide a compiled feature or module signal, while norms and purpose remain contextual. Experts should specialize by reasoning function---causal analysis, rights and duties, uncertainty, risk, planning, or domain expertise---rather than a single undifferentiated morality expert. Controls include a standard learned router, random semantic labels, an equivalent-parameter dense model, and an ontology-informed router. Threats include semantic spoofing, expert avoidance, starvation, an overloaded safety expert, and purpose switching.
+where $h$ is the current representation, $R$ produces one routing logit per available expert, and $E$ is the selected index set with $k$ no greater than the number of experts. This specifies selection, not the aggregation rule or evidence of expert specialization. Canonical axiology need not be queried at every token; $A_\phi^v$ can provide a compiled feature or module signal, while norms and purpose remain contextual. Experts should specialize by reasoning function---causal analysis, rights and duties, uncertainty, risk, planning, or domain expertise---rather than a single undifferentiated morality expert. Controls include a standard learned router, random semantic labels, an equivalent-parameter dense model, and an ontology-informed router. Threats include semantic spoofing, expert avoidance, starvation, an overloaded safety expert, and purpose switching.
 
 \subsubsection{Semantic state and auxiliary objectives}
 
@@ -91,4 +91,4 @@ One conceptual multi-objective loss is
   L=L_{\mathrm{LM}}+\lambda_A L_{\mathrm{axiology}}
     +\lambda_N L_{\mathrm{normative}}+\lambda_C L_{\mathrm{consistency}}.
 \]
-Possible terms include relation recovery, normative applicability, contradiction detection, and moral-salience identification. They may also measure counterfactual consistency. Shortcut baselines and disagreement-preserving labels are required; scalar reward is not assumed to capture morality.
+Each term is a scalar objective with a declared reduction and denominator; the nonnegative coefficients specify experimental weighting, not normative precedence. Possible terms include relation recovery, normative applicability, contradiction detection, and moral-salience identification. They may also measure counterfactual consistency. Shortcut baselines and disagreement-preserving labels are required; scalar reward is not assumed to capture morality.

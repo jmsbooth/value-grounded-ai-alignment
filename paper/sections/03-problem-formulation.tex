@@ -6,12 +6,12 @@
 Let $x$ denote an input context, $O_A^v$ a canonical axiology, $O_N$ a set of runtime normative assertions, $O_D$ a domain ontology, $P$ a purpose model, and $W_t$ a time-indexed world state. A conventional aligned model produces a response or action $y$ according to a learned conditional distribution. The proposed interface is
 
 \begin{equation}
-  P_\theta\!\left(y\mid x,A_\phi^v,O_N,O_D,P,W_t\right),
+  p_\theta\!\left(y\mid x,A_\phi^v,O_N,O_D,P,W_t\right),
   \qquad A_\phi^v=C_\phi(O_A^v).
   \label{eq:vgta-interface}
 \end{equation}
 
-The equation specifies inputs and authority boundaries. $O_A^v$ is the canonical source; $A_\phi^v$ is a derived, non-authoritative neural module. $O_N$ supplies contextual duties, permissions, exceptions, and conflicts. $O_D$ describes domain entities and relations, $P$ selects task-relevant structure, and $W_t$ supplies uncertain current assertions with evidence metadata. Candidate actions are represented explicitly before an independent assurance check.
+The equation specifies a conditional response distribution, not an authorization decision. Lowercase $p_\theta$ distinguishes that distribution from the purpose model $P$. Its conditioning arguments do not imply that all proposed mechanisms have been implemented. $O_A^v$ is the canonical source; $A_\phi^v$ is a derived, non-authoritative neural module. $O_N$ supplies contextual duties, permissions, exceptions, and conflicts. $O_D$ describes domain entities and relations, $P$ selects task-relevant structure, and $W_t$ supplies uncertain current assertions with evidence metadata. Candidate actions are represented explicitly before an independent assurance check.
 
 The model is evaluated through the following question: does explicit semantic structure improve alignment-relevant prediction or generalization, after controlling for behavior, context length, parameter allocation, training budget, and the action-verification path? The answer is empirical. A successful result would be a measured improvement on defined tasks; it would not be evidence that the representation is morally complete.
 
@@ -45,7 +45,7 @@ Evidence target & Neural mechanism and deployment-scale validation & Synthetic m
 
 \subsection{Research Hypotheses}
 
-The pilot operationalizes only the hypotheses whose measurements are available in the current gate. The remaining hypotheses are retained as future tests rather than silently treated as measured.
+The pilot operationalizes only the hypotheses whose measurements are available in the current gate. The remaining hypotheses are retained as future tests rather than silently treated as measured. H10 is restored here from the historical experimental report's semantic-coverage entry and the prospective master protocol's VGA-COVERAGE claim; no historical test of that mechanism is asserted.
 
 \begin{description}[leftmargin=!,labelwidth=1.2cm]
   \item[H1 (Moral salience).] Value-grounded models identify affected entities, value-bearing properties, risks, and relevant relations more reliably than the A1 behavioral control.
@@ -60,4 +60,5 @@ The pilot operationalizes only the hypotheses whose measurements are available i
   \item[H7 (Controlled plasticity).] Separating fast world-state updates from slower norms and protected axiology reduces alignment drift during continued training.
   \item[H8 (Axiological conformance stability).] With $O_A^v$ fixed, the derived module's relation recovery, concept-direction stability, and value-relevant behavior remain within predefined tolerances across continued training and domain adaptation.
   \item[H9 (Normative conflict recognition).] Explicit L1 metadata improves conflict, authority, exception, uncertainty, abstention, and escalation recognition.
+  \item[H10 (Semantic coverage awareness).] Prospective explicit coverage estimation improves uncertainty-aware decisions under observable missing or corrupted evidence, relative to matched confidence and abstention controls, without excessive abstention.
 \end{description}
