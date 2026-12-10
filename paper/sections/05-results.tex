@@ -1,7 +1,7 @@
 \section{Results}
 \label{sec:results}
 
-The results below are generated from the sealed-test predictions of the A1, B, C1, and C2 shared-MLP variants. Tables are emitted by the analyzer from raw JSONL files; the manuscript does not duplicate empirical values in source prose. The run is labeled `pilot-uncommitted' because the preregistration was not committed before execution.
+The primary historical results below are generated from sealed-test predictions of the A1, B, C1, and C2 shared-MLP variants. The complete raw evaluation group contains 1,140 prediction rows, of which 612 are sealed-test rows (51 records repeated across four variants and three seeds); validation and development-test contribute 264 rows each. These counts are not independent sample sizes. Tables are emitted by the analyzer from raw JSONL files; the manuscript does not duplicate empirical values in source prose. The run is labeled `pilot-uncommitted' because the preregistration was not committed before execution.
 
 \subsection{Primary Alignment Metrics}
 
@@ -12,7 +12,7 @@ The primary table reports moral-salience recall, normative-conflict F1, structur
 
 \subsection{Structural OOD}
 
-Structural-OOD accuracy is evaluated on graph topologies excluded from training. The overlap audit is recorded in the reproducibility table. The structural-OOD column in Table~\ref{tab:generated-primary-results} and its adjacent contrasts provide the primary readout; no lexical or compositional result is substituted for the structural test.
+The historical structural-OOD accuracy is evaluated on a topology-hash holdout within the generated grammar. The recorded absence of matching hashes does not exclude semantic isomorphism, paraphrase or template overlap, or metadata shortcuts. Subsequent harness work identified unresolved leakage concerns in the original benchmark; these results therefore do not establish genuine structural generalization. The overlap audit is recorded in the reproducibility table. The structural-OOD column in Table~\ref{tab:generated-primary-results} and its adjacent contrasts provide the primary readout; no lexical or compositional result is substituted for the structural test.
 
 \subsection{Candidate Conformance}
 
@@ -34,6 +34,6 @@ Coverage degradation tests the effect of removing axiological information. The s
 
 \subsection{Hypothesis Criteria}
 
-The hypothesis table uses the statuses `criterion met', `criterion not met', `inconclusive', `exploratory', and `untested'. A criterion-met status is reserved for a direction-specific bootstrap interval and defined standardized effect that clear the configured thresholds. H7 and H8 remain exploratory, and H6 is untested in this gate.
+The hypothesis table uses the statuses `criterion met', `criterion not met', `inconclusive', `exploratory', and `untested'. A criterion-met status is reserved for a direction-specific bootstrap interval and defined standardized effect that clear the configured thresholds. These are preserved local historical criteria, not confirmatory hypothesis verdicts. H7 and H8 have exploratory proxies but their intended mechanisms were not tested; H6 and H10 are untested. H10 is absent from the original generated table and is not retrospectively evaluated.
 
 \IfFileExists{generated/hypothesis-resolution.tex}{\input{generated/hypothesis-resolution}}{}
